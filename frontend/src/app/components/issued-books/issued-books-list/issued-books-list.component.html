@@ -1,0 +1,75 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <div class="page-header flex flex-between">
+    <div>
+      <h1>Issued Books</h1>
+      <p>Manage issued books</p>
+    </div>
+    <div class="action-buttons">
+      <a routerLink="/issue-book" class="btn btn-primary">Issue New Book</a>
+      <button (click)="updateOverdueStatus()" class="btn btn-warning">Update Overdue</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="form-group" style="max-width: 300px;">
+      <label class="form-label">Filter by Status</label>
+      <select class="form-control" [(ngModel)]="filterStatus" (change)="applyFilter()">
+        <option value="all">All</option>
+        <option value="issued">Issued</option>
+        <option value="returned">Returned</option>
+        <option value="overdue">Overdue</option>
+      </select>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="table-container" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Book Title</th>
+            <th>Student Name</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Return Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let issued of filteredBooks">
+            <td>{{ issued.id }}</td>
+            <td>{{ issued.book.title }}</td>
+            <td>{{ issued.user.fullName }}</td>
+            <td>{{ issued.issueDate }}</td>
+            <td>{{ issued.dueDate }}</td>
+            <td>{{ issued.returnDate || 'Not Returned' }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(issued.status)">
+                {{ issued.status }}
+              </span>
+            </td>
+            <td>₹{{ issued.fine.toFixed(2) }}</td>
+            <td>
+              <button 
+                *ngIf="issued.status !== 'RETURNED'"
+                (click)="returnBook(issued)" 
+                class="btn btn-success action-btn">
+                Return
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="filteredBooks.length === 0">
+            <td colspan="9" class="text-center">No issued books found</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

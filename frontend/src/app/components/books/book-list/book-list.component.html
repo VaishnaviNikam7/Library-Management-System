@@ -1,0 +1,79 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <div class="page-header flex flex-between">
+    <div>
+      <h1>Books</h1>
+      <p>Browse and manage library books</p>
+    </div>
+    <div *ngIf="authService.isAdmin()">
+      <a routerLink="/books/new" class="btn btn-primary">Add New Book</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="search-bar">
+      <select class="form-control" [(ngModel)]="searchType" style="width: 150px;">
+        <option value="title">Title</option>
+        <option value="author">Author</option>
+      </select>
+      <input 
+        type="text" 
+        class="search-input form-control" 
+        [(ngModel)]="searchTerm"
+        (keyup.enter)="onSearch()"
+        placeholder="Search books...">
+      <button class="btn btn-primary" (click)="onSearch()">Search</button>
+      <button class="btn btn-secondary" (click)="searchTerm=''; loadBooks()">Clear</button>
+    </div>
+
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div class="table-container" *ngIf="!loading">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>ISBN</th>
+            <th>Category</th>
+            <th>Total Qty</th>
+            <th>Available</th>
+            <th>Status</th>
+            <th *ngIf="authService.isAdmin()">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let book of filteredBooks">
+            <td>{{ book.id }}</td>
+            <td>{{ book.title }}</td>
+            <td>{{ book.author }}</td>
+            <td>{{ book.isbn }}</td>
+            <td>{{ book.category }}</td>
+            <td>{{ book.totalQuantity }}</td>
+            <td>{{ book.availableQuantity }}</td>
+            <td>
+              <span class="badge" [ngClass]="book.availableQuantity > 0 ? 'badge-success' : 'badge-danger'">
+                {{ book.availableQuantity > 0 ? 'Available' : 'Not Available' }}
+              </span>
+            </td>
+            <td *ngIf="authService.isAdmin()">
+              <div class="action-buttons">
+                <a [routerLink]="['/books/edit', book.id]" class="btn btn-warning action-btn">Edit</a>
+                <button (click)="deleteBook(book.id)" class="btn btn-danger action-btn">Delete</button>
+              </div>
+            </td>
+          </tr>
+          <tr *ngIf="filteredBooks.length === 0">
+            <td [attr.colspan]="authService.isAdmin() ? 9 : 8" class="text-center">
+              No books found
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,101 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Reports</h1>
+    <p>View library reports and statistics</p>
+  </div>
+
+  <div class="stats-grid mb-20">
+    <div class="stat-card">
+      <div class="stat-value" style="color: #ff9800;">{{ issuedBooks.length }}</div>
+      <div class="stat-label">Currently Issued</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-value" style="color: #f44336;">{{ overdueBooks.length }}</div>
+      <div class="stat-label">Overdue Books</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-value" style="color: #4CAF50;">₹{{ totalFineCollection.toFixed(2) }}</div>
+      <div class="stat-label">Total Fines</div>
+    </div>
+  </div>
+
+  <!-- Issued Books Report -->
+  <div class="card mb-20">
+    <div class="card-header flex flex-between">
+      <h3>Currently Issued Books</h3>
+      <button class="btn btn-secondary btn-sm" (click)="printReport('issued')">Print Report</button>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Book Title</th>
+            <th>Student Name</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Fine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let issued of issuedBooks">
+            <td>{{ issued.book.title }}</td>
+            <td>{{ issued.user.fullName }}</td>
+            <td>{{ issued.issueDate }}</td>
+            <td>{{ issued.dueDate }}</td>
+            <td>
+              <span class="badge" [ngClass]="getStatusClass(issued.status)">
+                {{ issued.status }}
+              </span>
+            </td>
+            <td>₹{{ issued.fine.toFixed(2) }}</td>
+          </tr>
+          <tr *ngIf="issuedBooks.length === 0">
+            <td colspan="6" class="text-center">No issued books</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Overdue Books Report -->
+  <div class="card">
+    <div class="card-header flex flex-between">
+      <h3>Overdue Books</h3>
+      <button class="btn btn-secondary btn-sm" (click)="printReport('overdue')">Print Report</button>
+    </div>
+    
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Book Title</th>
+            <th>Student Name</th>
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Days Overdue</th>
+            <th>Fine</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let issued of overdueBooks">
+            <td>{{ issued.book.title }}</td>
+            <td>{{ issued.user.fullName }}</td>
+            <td>{{ issued.issueDate }}</td>
+            <td>{{ issued.dueDate }}</td>
+            <td class="text-danger">{{ calculateDaysOverdue(issued.dueDate) }} days</td>
+            <td>₹{{ issued.fine.toFixed(2) }}</td>
+          </tr>
+          <tr *ngIf="overdueBooks.length === 0">
+            <td colspan="6" class="text-center">No overdue books</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

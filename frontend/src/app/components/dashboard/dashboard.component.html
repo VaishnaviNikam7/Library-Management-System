@@ -1,0 +1,85 @@
+<app-navbar></app-navbar>
+
+<div class="container">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome back, {{ (authService.currentUser$ | async)?.fullName }}!</p>
+  </div>
+
+  <div *ngIf="authService.isAdmin()">
+    <div class="loading" *ngIf="loading">
+      <div class="spinner"></div>
+    </div>
+
+    <div *ngIf="!loading && stats" class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value">{{ stats.totalBooks }}</div>
+        <div class="stat-label">Total Books</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-value" style="color: #2196F3;">{{ stats.availableBooks }}</div>
+        <div class="stat-label">Available Books</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-value" style="color: #ff9800;">{{ stats.issuedBooks }}</div>
+        <div class="stat-label">Issued Books</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-value" style="color: #f44336;">{{ stats.overdueBooks }}</div>
+        <div class="stat-label">Overdue Books</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-value" style="color: #9c27b0;">{{ stats.totalMembers }}</div>
+        <div class="stat-label">Total Members</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-value" style="color: #4CAF50;">₹{{ stats.totalFineCollection?.toFixed(2) }}</div>
+        <div class="stat-label">Fine Collection</div>
+      </div>
+    </div>
+
+    <div class="quick-actions card">
+      <h3 class="card-header">Quick Actions</h3>
+      <div class="action-grid">
+        <a routerLink="/books/new" class="action-card">
+          <div class="action-icon">📖</div>
+          <div class="action-title">Add New Book</div>
+        </a>
+        <a routerLink="/issue-book" class="action-card">
+          <div class="action-icon">📤</div>
+          <div class="action-title">Issue Book</div>
+        </a>
+        <a routerLink="/issued-books" class="action-card">
+          <div class="action-icon">📋</div>
+          <div class="action-title">View Issued Books</div>
+        </a>
+        <a routerLink="/reports" class="action-card">
+          <div class="action-icon">📊</div>
+          <div class="action-title">View Reports</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="authService.isStudent()">
+    <div class="card">
+      <h3 class="card-header">Student Dashboard</h3>
+      <p>Welcome to the Library Management System!</p>
+      <div class="action-grid mt-20">
+        <a routerLink="/books" class="action-card">
+          <div class="action-icon">📚</div>
+          <div class="action-title">Browse Books</div>
+        </a>
+        <a routerLink="/my-books" class="action-card">
+          <div class="action-icon">📖</div>
+          <div class="action-title">My Issued Books</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

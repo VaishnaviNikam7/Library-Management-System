@@ -1,0 +1,37 @@
+<nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-brand">
+      <h2>📚 Library Management System</h2>
+    </div>
+    <ul class="navbar-menu" *ngIf="authService.isLoggedIn()">
+      <li>
+        <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      </li>
+      <li>
+        <a routerLink="/books" routerLinkActive="active">Books</a>
+      </li>
+      <li *ngIf="authService.isAdmin()">
+        <a routerLink="/members" routerLinkActive="active">Members</a>
+      </li>
+      <li *ngIf="authService.isAdmin()">
+        <a routerLink="/issue-book" routerLinkActive="active">Issue Book</a>
+      </li>
+      <li *ngIf="authService.isAdmin()">
+        <a routerLink="/issued-books" routerLinkActive="active">Issued Books</a>
+      </li>
+      <li *ngIf="authService.isStudent()">
+        <a routerLink="/my-books" routerLinkActive="active">My Books</a>
+      </li>
+      <li *ngIf="authService.isAdmin()">
+        <a routerLink="/reports" routerLinkActive="active">Reports</a>
+      </li>
+    </ul>
+    <div class="navbar-user" *ngIf="authService.isLoggedIn()">
+      <span class="user-name">{{ (authService.currentUser$ | async)?.fullName }}</span>
+      <span class="user-role badge" [ngClass]="authService.isAdmin() ? 'badge-success' : 'badge-info'">
+        {{ (authService.currentUser$ | async)?.role }}
+      </span>
+      <button class="btn btn-secondary btn-sm" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
