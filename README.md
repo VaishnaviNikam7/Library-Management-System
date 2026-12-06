@@ -1,20 +1,18 @@
-# Library Management System #
+# Library Management System
 
 A full-stack web application developed to manage library operations such as book inventory, student records, book issuing, returns and fine calculation.
 
 I developed this project as part of my learning in full-stack application development. It helped me understand how frontend, backend and database technologies work together to build a functional web application.
 
-    Technologies Used
+## Technologies Used
 
-Frontend
-
+**Frontend**
 - Angular 17
 - TypeScript
 - HTML5
 - CSS3
 
-Backend
-
+**Backend**
 - Java 17
 - Spring Boot 3.2.0
 - Spring Security
@@ -22,14 +20,51 @@ Backend
 - JWT Authentication
 - Maven
 
-Database
-
+**Database**
 - MySQL 8.0
 
- Features
+## Application Screenshots
 
- Admin -
+### Admin Panel
 
+**Admin Dashboard**
+
+![Admin Dashboard](./Screenshots/Admin%20dashboard.jpeg)
+
+**Manage Library**
+
+![Manage Library](./Screenshots/manage%20library%20section.PNG)
+
+**Add New Books**
+
+![Add New Books](./Screenshots/add%20new%20books.jpeg)
+
+### User Panel
+
+**User Login Page**
+
+![User Login](./Screenshots/User%20login%20page.jpeg)
+
+**User Dashboard**
+
+![User Dashboard](./Screenshots/user%20dashboard.jpeg)
+
+**My Books**
+
+![My Books](./Screenshots/my%20books%20section.jpeg)
+
+**Search Books**
+
+![Search Books](./Screenshots/search%20books%20section.jpeg)
+
+**User Overview (used by Admin)**
+
+![User Overview](./Screenshots/user%20overviews%20section.jpeg)
+
+
+## Features
+
+### Admin
 - Secure login
 - Add, update and delete books
 - Manage book categories
@@ -38,17 +73,16 @@ Database
 - Automatic fine calculation for overdue books (₹5 per day)
 - View library reports and dashboard statistics
 
- Student
-
+### Student
 - Secure login
 - Browse available books
 - Search books by title and author
 - View currently issued books
 - Check due dates and pending fines
 
- Project Structure
+## Project Structure
 
-
+```text
 library-management-system/
 │
 ├── backend/
@@ -74,11 +108,11 @@ library-management-system/
 │
 └── database/
     └── schema.sql
+```
 
+## Getting Started
 
- Getting Started
-
- Prerequisites
+### Prerequisites
 
 Make sure the following are installed:
 
@@ -88,41 +122,46 @@ Make sure the following are installed:
 - Maven 3.6 or higher
 - Angular CLI 17
 
- 1. Clone the Repository
+### 1. Clone the Repository
 
+```bash
+git clone <repository-url>
 cd library-management-system
+```
 
-
- 2. Database Setup
+### 2. Database Setup
 
 Create the database using the provided SQL schema.
 
-
+```bash
 mysql -u root -p < database/schema.sql
-
+```
 
 Update the MySQL username and password in:
 
 `backend/src/main/resources/application.properties`
 
- 3. Run the Backend
+### 3. Run the Backend
 
+```bash
 cd backend
 mvn clean install
 mvn spring-boot:run
-
+```
 
 The backend runs at:
 
 `http://localhost:8080`
 
- 4. Run the Frontend
+### 4. Run the Frontend
 
 Open another terminal:
 
+```bash
 cd frontend
 npm install
 npm start
+```
 
 The frontend runs at:
 
@@ -145,8 +184,8 @@ While working on this project, I gained practical experience with:
 - Implementing authentication and role-based authorization.
 - Organizing a full-stack application into separate modules.
 
- 
- 
- Author  Vaishnavi Nikam
+## Author
+
+**Vaishnavi Nikam**
 
 This project was developed for educational purposes.
